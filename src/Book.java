@@ -1,3 +1,5 @@
+import java.util.Objects;
+
 public class Book {
 
     private String title;
@@ -27,22 +29,18 @@ public class Book {
     }
 
     @Override
-    public boolean equals(Object other) {
-        if (this.getClass() != other.getClass()) {
-            return false;
-        }
-        Book book2 = (Book) other;
-        return title.equals(book2.title);
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Book book = (Book) o;
+        return year == book.year && Objects.equals(title, book.title) && Objects.equals(full, book.full);
     }
 
     @Override
     public int hashCode() {
-        return java.util.Objects.hash(title);
+        return Objects.hash(title, full, year);
     }
 
     public String toString() {
-  //      return "Название книги: " + this.title + ", Автор: " + this.full + ", Год издания: " + this.year;
-        return "Название книги: " + this.title + ", Автор: " + full.getName() + " " + full.getSurname() + ", Год издания: " + this.year;
-
+        return "Название книги: " + this.title + ", " + full.toString() + ", Год издания: " + this.year;
     }
 }
